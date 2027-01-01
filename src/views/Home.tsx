@@ -1,146 +1,59 @@
-import { Container, Row, Col } from 'react-bootstrap'
-import { BaseLayout, Button, Card } from '../components'
-import { Link } from 'react-router'
+import { BaseLayout, ButtonLink, DocumentList, QueryStatus, TableCards } from '../components'
+import { documentFolders } from '../config/documents'
+import { useDocuments } from '../hooks/useDocuments'
 
 const Home = () => {
+  const tables = useDocuments(documentFolders.activeTables)
+  const results = useDocuments(documentFolders.results)
+
   return (
-    <BaseLayout title="Home">
-      {/* Hero */}
-      <section className="py-5">
-        <Container>
-          <Row className="align-items-center py-5">
-            <Col lg={12}>
-              <p className="text-primary fw-semibold mb-2">
-                BODMIN DARTS LEAGUE
-              </p>
-
-              <h1 className="display-3 fw-bold mb-4">
-                Welcome to the
-                <br />
-                Bodmin Darts League
-              </h1>
-
-              <p className="lead text-muted mb-4">
-                Fixtures, results, league tables and everything you need
-                to keep up with darts in Bodmin.
-              </p>
-
-              <div className="d-flex gap-2">
-                {/* @ts-expect-error TODO resolve */}
-                <Button as={Link} to="/tables" >
-                  View League Tables
-                </Button>
-
-                {/* @ts-expect-error TODO resolve */}
-                <Button as={Link} to="/results" variant="outline-primary">
-                  View Results
-                </Button>
-              </div>
-            </Col>
-          </Row>
-        </Container>
+    <BaseLayout
+      large
+      title="Home"
+      heading="Welcome to the Bodmin Darts League"
+      intro="Fixtures, results, league tables and everything you need to keep up with darts in Bodmin."
+      actions={
+        <>
+          <ButtonLink to="/tables">View league tables</ButtonLink>
+          <ButtonLink to="/results" variant="light">View results</ButtonLink>
+        </>
+      }
+    >
+      <section className="band bg-night pt-3 pb-13 text-white">
+        <h2 className="mb-5 text-[clamp(1.75rem,4vw,2.5rem)]">League tables</h2>
+        <QueryStatus query={tables} subject="tables" emptyMessage="No league tables are currently available." />
+        <TableCards files={tables.data} />
       </section>
 
-      {/* Quick Links */}
-      <section className="py-5 bg-light">
-        <Container>
-          <div className="text-center mb-5">
-            <h2 className="fw-bold">
-              League Information
-            </h2>
-
-            <p className="text-muted">
-              Everything you need for the current season.
-            </p>
-          </div>
-
-          <Row className="g-4">
-            <Col md={4}>
-              <Card className="h-100">
-                <Card.Body>
-                  <h3 className="h5 fw-bold">
-                    League Tables
-                  </h3>
-
-                  <p className="text-muted">
-                    Keep up with the latest league standings and
-                    team positions.
-                  </p>
-
-                {/* @ts-expect-error TODO resolve */}
-                  <Button as={Link} to="/tables" variant="outline-primary">
-                    View Tables
-                  </Button>
-                </Card.Body>
-              </Card>
-            </Col>
-
-            <Col md={4}>
-              <Card className="h-100">
-                <Card.Body>
-                  <h3 className="h5 fw-bold">
-                    Fixtures & Results
-                  </h3>
-
-                  <p className="text-muted">
-                    Find upcoming fixtures and see the results from
-                    previous matches.
-                  </p>
-
-                    {/* @ts-expect-error TODO resolve */}
-                  <Button as={Link} to="/results" variant="outline-primary">
-                    View Results
-                  </Button>
-                </Card.Body>
-              </Card>
-            </Col>
-
-            <Col md={4}>
-              <Card className="h-100">
-                <Card.Body>
-                  <h3 className="h5 fw-bold">
-                    League Rules
-                  </h3>
-
-                  <p className="text-muted">
-                    View the current rules and regulations for the
-                    Bodmin Darts League.
-                  </p>
-
-                    {/* @ts-expect-error TODO resolve */}
-                  <Button as={Link} to="/about" variant="outline-primary">
-                    View Rules
-                  </Button>
-                </Card.Body>
-              </Card>
-            </Col>
-          </Row>
-        </Container>
+      <section className="band grid gap-x-14 gap-y-5 py-14 md:grid-cols-[1fr_2fr]">
+        <div>
+          <h2 className="text-[clamp(1.75rem,4vw,2.5rem)]">Results and fixtures</h2>
+          <p className="mt-3">Find upcoming fixtures and see the results from previous matches.</p>
+        </div>
+        <div>
+          <QueryStatus query={results} subject="results" emptyMessage="No results are currently available." />
+          <DocumentList files={results.data} showDate />
+        </div>
       </section>
 
-      {/* About */}
-      <section className="py-5">
-        <Container>
-          <Row className="justify-content-center">
-            <Col lg={8} className="text-center py-4">
-              <h2 className="fw-bold mb-3">
-                About the League
-              </h2>
+      <div className="band grid gap-14 bg-mist py-14 md:grid-cols-2">
+        <section>
+          <h2 className="text-[clamp(1.75rem,4vw,2.5rem)]">About the league</h2>
+          <p className="mt-3 mb-5">
+            The Bodmin Darts League brings together local teams and players
+            for competitive darts throughout the season.
+          </p>
+          <ButtonLink to="/about" variant="light">Meet the committee</ButtonLink>
+        </section>
 
-              <p className="text-muted">
-                The Bodmin Darts League brings together local teams
-                and players for competitive darts throughout the
-                season.
-              </p>
-
-              <p className="text-muted mb-0">
-                Check back regularly for the latest fixtures,
-                results and league standings.
-              </p>
-            </Col>
-          </Row>
-        </Container>
-      </section>
+        <section>
+          <h2 className="text-[clamp(1.75rem,4vw,2.5rem)]">League rules</h2>
+          <p className="mt-3 mb-5">
+            View the current rules and regulations for the Bodmin Darts League.
+          </p>
+          <ButtonLink to="/about#rules">View rules</ButtonLink>
+        </section>
+      </div>
     </BaseLayout>
   )
 }
