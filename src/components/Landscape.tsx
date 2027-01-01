@@ -1,6 +1,13 @@
-/** A rolling ridge running well past both edges, so wide screens never run out of hill. */
-const ridge = (y: number, height: number, offset = 0) =>
-  `M${-1600 + offset} ${y}q200 ${-height * 2} 400 0${'t400 0'.repeat(11)}V760H-1600z`
+/** Where ridges start and how many 400-unit waves they have: enough to cover an 8K-wide screen. */
+const RIDGE_START = -9600
+const WAVES = 40
+
+/** A rolling ridge running past both edges of the screen and straight down to the bottom. */
+const ridge = (y: number, height: number, offset = 0) => {
+  const start = RIDGE_START + offset
+
+  return `M${start} ${y}q200 ${-height * 2} 400 0${'t400 0'.repeat(WAVES - 1)}V760H${start}z`
+}
 
 /** The Beacon and its monument. Decorative: fills the bottom of its (relative) parent. */
 const Landscape = ({ className }: { className: string }) => (
