@@ -43,7 +43,7 @@ export default function About() {
             <Card className="h-100 mb-5">
                 <Card.Body>
                     <h2 className="mb-3">Bank Account Details for BACs</h2>
-                    <Card.Text>
+                    <Card.Text as="div">
                         <p className="fw-normal">Name: Bodmin Darts League</p>
                         <p className="fw-normal">Account Number: 34904168</p>
                         <p className="fw-normal">Sort Code: 30-98-98</p>
@@ -56,9 +56,9 @@ export default function About() {
             <Card className="h-100 mb-5">
                 <Card.Body>
                     <h2 className="mb-3">Committee Members</h2>
-                    <Card.Text>
+                    <Card.Text as="div">
                     {committeeMembers.map((member) => 
-                        <p className="fw-normal">
+                        <p className="fw-normal" key={member.name}>
                           {member.name} 
                           {member.role && <span className="fw-light"> - {member.role}</span>}
                           {member.email && <> - <a href={member.email} className="fw-light">Email</a></>}

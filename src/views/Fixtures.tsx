@@ -3,15 +3,18 @@ import Card from "react-bootstrap/Card";
 import ListGroup from "react-bootstrap/ListGroup";
 import Spinner from "react-bootstrap/Spinner";
 
-import { useResults } from "../hooks/useResults";
 import { BaseLayout } from "../components";
+import { documentFolders } from "../config/documents";
+import { useDocuments } from "../hooks/useDocuments";
+import { documentSource } from "../services/documents";
+import { formatDate, getDisplayName } from "../utils/documents";
 
 export default function Fixtures() {
   const {
-    results,
+    data: results,
     loading,
     error,
-  } = useResults("1ib7FP8F__XjtehFZy0kZtEkZPP7R4Jgz");
+  } = useDocuments(documentFolders.results);
 
   return (
     <BaseLayout title="Results">
@@ -61,18 +64,16 @@ export default function Fixtures() {
                 >
                   <div>
                     <div className="fw-semibold">
-                      {result.name.replace(/\.pdf$/i, "")}
+                      {getDisplayName(result)}
                     </div>
 
                     <div className="text-muted small">
-                      {new Date(
-                        result.createdTime
-                      ).toLocaleDateString("en-GB")}
+                      {formatDate(result.createdTime)}
                     </div>
                   </div>
 
                   <a
-                    href={`https://drive.google.com/file/d/${result.id}/view`}
+                    href={documentSource.getViewUrl(result)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-primary"

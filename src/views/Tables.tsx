@@ -1,13 +1,13 @@
-
 import { Alert } from "react-bootstrap";
 import { Accordion, BaseLayout, Spinner } from "../components";
-import type { Table } from "../hooks/useTables";
-import { useTables } from "../hooks/useTables";
-import { useMemo } from "react";
-import groupBy from 'lodash/groupBy';
+import { documentFolders } from "../config/documents";
+import { useDocuments } from "../hooks/useDocuments";
+import { documentSource } from "../services/documents";
+import type { DocumentFile } from "../services/documents";
+import { formatDate, getDisplayName, groupBySeason } from "../utils/documents";
 
 type TableItemProps = {
-  table: Table
+  table: DocumentFile
   showUpdated?: boolean
 }
 
@@ -18,21 +18,21 @@ const TableItem = ({ table, showUpdated = true }: TableItemProps) => {
   >
     <div>
       <div className="fw-semibold text-capitalize">
-        {table.name.replace('.pdf', '')}
+        {getDisplayName(table)}
       </div>
 
       {
         showUpdated && (
           <div className="text-muted small">
             Updated{" "}
-            {new Date(table.createdTime).toLocaleDateString("en-GB")}
+            {formatDate(table.createdTime)}
           </div>
         )
       }
     </div>
 
     <a
-      href={`https://drive.google.com/file/d/${table.id}/view`}
+      href={documentSource.getViewUrl(table)}
       target="_blank"
       rel="noopener noreferrer"
       className="btn btn-primary"
@@ -46,23 +46,19 @@ const TableItem = ({ table, showUpdated = true }: TableItemProps) => {
 
 export default function Tables () {
   const {
-    tables: activeTables,
+    data: activeTables,
     loading: isLoadingActive,
     error: activeError,
-  } = useTables('150ZOirU5r3m7R6k8Zju_hKk1QXhttOtD');
+  } = useDocuments(documentFolders.activeTables);
 
   const {
-    tables: archivedTables,
+    data: archivedTables,
     loading: isLoadingArchive,
     error: archiveError,
-  } = useTables('1s4W3UfLYECDvHw0MdarhxZJYDpJbXTfj');
+  } = useDocuments(documentFolders.archivedTables);
 
   const loading = isLoadingActive || isLoadingArchive
   const error = activeError || archiveError
-
-  const formattedArchivedTables = useMemo(() => {
-    return groupBy(archivedTables?.tables ?? [], (table: Table )=> table.name.split(' - ')[0]);
-  }, [archivedTables])
 
   return (
     <BaseLayout title="Tables">
@@ -91,7 +87,7 @@ export default function Tables () {
           </Alert>
         )}
 
-        {!loading && !error && activeTables?.tables?.length === 0 && (
+        {!loading && !error && activeTables.length === 0 && (
           <Alert variant="info">
             No league tables are currently available.
           </Alert>
@@ -100,12 +96,12 @@ export default function Tables () {
 
         <div className="d-flex flex-column gap-4">
           <div className="list-group">
-            {activeTables?.tables?.map((table) => (
+            {activeTables.map((table) => (
               <TableItem key={table.id} table={table} />
             ))}
           </div>
 
-          {!loading && !error && archivedTables?.tables?.length > 0 && (
+          {!loading && !error && archivedTables.length > 0 && (
             <Accordion defaultActiveKey={'archive'}>
                 <Accordion.Item eventKey={'archive'} key={'archive'}>
                   <Accordion.Header>
@@ -115,10 +111,10 @@ export default function Tables () {
                   <Accordion.Body>
                     <div className="d-flex flex-column gap-2">
                       {
-                        Object.values(formattedArchivedTables).map((tables) => {
+                        Object.entries(groupBySeason(archivedTables)).map(([season, tables]) => {
                           return (
-                            <div className="list-group">
-                              {tables?.map((table) => (
+                            <div className="list-group" key={season}>
+                              {tables.map((table) => (
                                 <TableItem key={table.id} table={table} showUpdated={false} />
                               ))}
                             </div>
