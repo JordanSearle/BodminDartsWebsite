@@ -13,7 +13,7 @@ export default function Tables() {
     >
       <div className="band py-12">
         <QueryStatus query={tables} subject="tables" emptyMessage="No league tables are currently available." />
-        <DocumentList files={tables.data} dateLabel="Updated" />
+        <DocumentList files={tables.data} showDate />
 
         <div className="mt-10">
           <ButtonLink to="/archive">View past seasons</ButtonLink>

@@ -35,7 +35,7 @@ describe('Archive page', () => {
       'href',
       'https://drive.google.com/file/d/2026-4/view',
     )
-    expect(screen.queryByText(/Updated|Added/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Updated/)).not.toBeInTheDocument()
     expect(requestedUrls(fetchMock)).toHaveLength(1)
   })
 

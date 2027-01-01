@@ -18,7 +18,7 @@ const TableCards = ({ files }: { files: DocumentFile[] }) => (
           >
             <span className="block font-display text-2xl leading-tight first-letter:uppercase">{name}</span>
             {season && <span className="block">{season}</span>}
-            <span className="block">Updated {formatDate(file.createdTime)}</span>
+            <span className="block">Updated {formatDate(file.modifiedTime)}</span>
             <span className="inline-flex min-h-11 items-center font-semibold text-gorse underline underline-offset-3 group-hover:decoration-2">
               View table
             </span>

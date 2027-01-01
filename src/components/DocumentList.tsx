@@ -5,11 +5,11 @@ import { formatDate, getDisplayName } from '../utils/documents'
 interface DocumentListProps {
   files: DocumentFile[]
   getName?: (file: DocumentFile) => string
-  /** Text before the date, e.g. "Updated". Leave out to hide the date. */
-  dateLabel?: string
+  /** Show when each file was last updated */
+  showDate?: boolean
 }
 
-const DocumentList = ({ files, getName = getDisplayName, dateLabel }: DocumentListProps) => (
+const DocumentList = ({ files, getName = getDisplayName, showDate = false }: DocumentListProps) => (
   <ul>
     {files.map((file) => (
       <li key={file.id} className="border-b border-ink/25">
@@ -21,8 +21,8 @@ const DocumentList = ({ files, getName = getDisplayName, dateLabel }: DocumentLi
         >
           <span>
             <span className="block font-semibold first-letter:uppercase">{getName(file)}</span>
-            {dateLabel && (
-              <span className="block text-sm">{dateLabel} {formatDate(file.createdTime)}</span>
+            {showDate && (
+              <span className="block text-sm">Updated {formatDate(file.modifiedTime)}</span>
             )}
           </span>
           <span className="font-semibold text-heather underline underline-offset-3 group-hover:decoration-2">

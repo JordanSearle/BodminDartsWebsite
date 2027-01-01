@@ -3,7 +3,7 @@ import { file, jsonResponse, requestedUrls, stubDrive } from '../../test/drive'
 import { createGoogleDriveSource } from './googleDrive'
 
 const source = createGoogleDriveSource({ apiKey: 'my-key' })
-const query = { folderId: 'folder', mimeType: 'image/png', orderBy: 'createdTime desc' } as const
+const query = { folderId: 'folder', mimeType: 'image/png', orderBy: 'modifiedTime desc' } as const
 
 describe('createGoogleDriveSource', () => {
   it('builds the request from the query and key', async () => {
@@ -12,9 +12,9 @@ describe('createGoogleDriveSource', () => {
     expect(await source.list(query)).toEqual([file('a', 'A.png')])
     expect(Object.fromEntries(requestedUrls(fetchMock)[0].searchParams)).toEqual({
       q: "'folder' in parents and mimeType='image/png' and trashed=false",
-      orderBy: 'createdTime desc',
+      orderBy: 'modifiedTime desc',
       pageSize: '1000',
-      fields: 'nextPageToken,files(id,name,mimeType,createdTime)',
+      fields: 'nextPageToken,files(id,name,mimeType,modifiedTime)',
       key: 'my-key',
     })
   })

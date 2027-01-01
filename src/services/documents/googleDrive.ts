@@ -17,7 +17,7 @@ export function createGoogleDriveSource({ apiKey }: { apiKey: string }): Documen
         q: `'${folderId}' in parents and mimeType='${mimeType}' and trashed=false`,
         orderBy,
         pageSize: PAGE_SIZE,
-        fields: 'nextPageToken,files(id,name,mimeType,createdTime)',
+        fields: 'nextPageToken,files(id,name,mimeType,modifiedTime)',
         key: apiKey,
       })
       const files: DocumentFile[] = []

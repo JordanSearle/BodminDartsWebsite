@@ -13,7 +13,7 @@ export default function Fixtures() {
     >
       <div className="band py-12">
         <QueryStatus query={results} subject="results" emptyMessage="No results are currently available." />
-        <DocumentList files={results.data} dateLabel="Added" />
+        <DocumentList files={results.data} showDate />
       </div>
     </BaseLayout>
   );

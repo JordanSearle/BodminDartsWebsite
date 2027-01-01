@@ -15,7 +15,7 @@ describe('Results page', () => {
       q: `'${RESULTS_FOLDER}' in parents and mimeType='application/pdf' and trashed=false`,
       orderBy: 'name',
       pageSize: '1000',
-      fields: 'nextPageToken,files(id,name,mimeType,createdTime)',
+      fields: 'nextPageToken,files(id,name,mimeType,modifiedTime)',
       key: 'test-key',
     })
   })
@@ -37,7 +37,7 @@ describe('Results page', () => {
 
     const names = await screen.findAllByText(/^Week \d$/)
     expect(names.map((el) => el.textContent)).toEqual(['Week 2', 'Week 1'])
-    expect(screen.getByText('Added 10/09/2026')).toBeInTheDocument()
+    expect(screen.getByText('Updated 10/09/2026')).toBeInTheDocument()
 
     const links = screen.getAllByRole('link', { name: /Open PDF/ })
     expect(links.map((el) => el.getAttribute('href'))).toEqual([

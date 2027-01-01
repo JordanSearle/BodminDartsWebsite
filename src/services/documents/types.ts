@@ -2,10 +2,10 @@ export interface DocumentFile {
   id: string
   name: string
   mimeType: string
-  createdTime: string
+  modifiedTime: string
 }
 
-export type DocumentOrder = 'name' | 'name desc' | 'createdTime' | 'createdTime desc'
+export type DocumentOrder = 'name' | 'name desc' | 'modifiedTime' | 'modifiedTime desc'
 
 export interface DocumentQuery {
   folderId: string

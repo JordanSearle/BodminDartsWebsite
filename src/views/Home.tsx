@@ -32,7 +32,7 @@ const Home = () => {
         </div>
         <div>
           <QueryStatus query={results} subject="results" emptyMessage="No results are currently available." />
-          <DocumentList files={results.data} dateLabel="Added" />
+          <DocumentList files={results.data} showDate />
         </div>
       </section>
 
