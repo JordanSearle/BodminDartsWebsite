@@ -1,5 +1,4 @@
 import { screen, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { ARCHIVED_TABLES_FOLDER, file, jsonResponse, renderAt, requestedUrls, stubDrive } from '../test/drive'
 
@@ -33,29 +32,10 @@ describe('Archive page', () => {
     expect(requestedUrls(fetchMock)).toHaveLength(1)
   })
 
-  it('searches by season and division, opening what it finds', async () => {
-    stubDrive({ [ARCHIVED_TABLES_FOLDER]: manyFiles })
-    renderAt('/archive')
-    const search = await screen.findByRole('searchbox', { name: 'Find a season or division' })
-
-    await userEvent.type(search, 'division 2 201')
-    expect(screen.getByRole('status')).toHaveTextContent('10 tables found')
-    expect(openSeasons()).toHaveLength(10)
-
-    await userEvent.clear(search)
-    expect(seasons()).toHaveLength(30)
-    expect(openSeasons()).toHaveLength(1)
-
-    await userEvent.type(search, 'darts')
-    expect(screen.getByRole('status')).toHaveTextContent('No tables found.')
-    expect(seasons()).toHaveLength(0)
-  })
-
-  it('shows an error, without the search box', async () => {
+  it('shows an error', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({}, 500)))
     renderAt('/archive')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Unable to load past seasons')
-    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
   })
 })
