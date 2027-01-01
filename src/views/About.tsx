@@ -1,4 +1,3 @@
-import Card from "react-bootstrap/Card";
 import { BaseLayout } from "../components";
 
 interface CommitteeMember {
@@ -13,7 +12,7 @@ const committeeMembers: CommitteeMember[] = [
   {name: "Matt Wilson", role: "Vice-Chairman"},
   {name: "Sarah Williams", role: "Secretary"},
   {name: "Graham Toms", role: "Treasurer"},
-  {name: "Jordan Searle", role: "Fixtures Secretary", email: "mailTo:jordansearle@msn.com"},
+  {name: "Jordan Searle", role: "Fixtures Secretary", email: "jordansearle@msn.com"},
   {name: "Charlotte Bunt"},
   {name: "Emma Dow"},
   {name: "Izack Chapman"},
@@ -24,69 +23,62 @@ const committeeMembers: CommitteeMember[] = [
   {name: "Tiffany Sweet"},
 ];
 
+const BANK_DETAILS = [
+  ["Name", "Bodmin Darts League"],
+  ["Account Number", "34904168"],
+  ["Sort Code", "30-98-98"],
+];
+
 const RULES_URL = 
   "https://docs.google.com/file/d/1nKDIlBm6-yMW8e7ZUvD8Oe57poyu8YgD/preview";
 
 export default function About() {
   return (
-    <BaseLayout title="About">
-      <div className="py-4">
-        <div className="mb-5">
-          <h1>About the League</h1>
-          <p className="text-muted">
-            Find out more about the league, our committee and
-            the rules of competition.
-          </p>
-        </div>
+    <BaseLayout
+      title="About"
+      heading="About the League"
+      intro="Find out more about the league, our committee and the rules of competition."
+    >
+      <section className="band py-14">
+        <h2 className="text-[clamp(1.75rem,4vw,2.5rem)]">Committee members</h2>
 
-        <section className="mb-5">
-            <Card className="h-100 mb-5">
-                <Card.Body>
-                    <h2 className="mb-3">Bank Account Details for BACs</h2>
-                    <Card.Text as="div">
-                        <p className="fw-normal">Name: Bodmin Darts League</p>
-                        <p className="fw-normal">Account Number: 34904168</p>
-                        <p className="fw-normal">Sort Code: 30-98-98</p>
-                    </Card.Text>
-                </Card.Body>
-            </Card>
-        </section>
+        <ul className="mt-6 grid gap-x-14 sm:grid-cols-2 lg:grid-cols-3">
+          {committeeMembers.map(({ name, role, email }) => (
+            <li key={name} className="flex min-h-19 flex-col justify-center border-b border-ink/25 py-3">
+              <span className="font-semibold">{name}</span>
+              {role && <span>{role}</span>}
+              {email && (
+                <a href={`mailto:${email}`} className="text-heather underline underline-offset-3 hover:decoration-2">
+                  Email {name}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        <section className="mb-5">
-            <Card className="h-100 mb-5">
-                <Card.Body>
-                    <h2 className="mb-3">Committee Members</h2>
-                    <Card.Text as="div">
-                    {committeeMembers.map((member) => 
-                        <p className="fw-normal" key={member.name}>
-                          {member.name} 
-                          {member.role && <span className="fw-light"> - {member.role}</span>}
-                          {member.email && <> - <a href={member.email} className="fw-light">Email</a></>}
-                          </p>
-                    )}
-                    </Card.Text>
-                </Card.Body>
-            </Card>
-        </section>
+      <section className="band bg-mist py-14">
+        <h2 className="text-[clamp(1.75rem,4vw,2.5rem)]">Bank account details for BACS</h2>
 
-        <section id="rules">
-          <Card>
-            <Card.Body>
-                <h2 className="mb-3">League Rules</h2>
+        <dl className="mt-6 grid gap-6 sm:grid-cols-3">
+          {BANK_DETAILS.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd className="text-2xl font-semibold tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
-              <iframe
-                src={RULES_URL}
-                title="League Rules"
-                width="100%"
-                height="800"
-                style={{
-                  border: 0,
-                }}
-              />
-            </Card.Body>
-          </Card>
-        </section>
-      </div>
+      <section id="rules" className="band py-14">
+        <h2 className="text-[clamp(1.75rem,4vw,2.5rem)]">League rules</h2>
+
+        <iframe
+          src={RULES_URL}
+          title="League Rules"
+          className="mt-6 h-[800px] w-full rounded-lg bg-white"
+        />
+      </section>
     </BaseLayout>
   );
 }

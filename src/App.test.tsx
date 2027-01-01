@@ -1,5 +1,6 @@
-import { screen, waitFor } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderAt, stubDrive } from './test/drive'
 
 beforeEach(() => {
@@ -8,9 +9,10 @@ beforeEach(() => {
 
 describe('App routes', () => {
   it.each([
-    ['/', /welcome to the\s*bodmin darts league/i, 'Home | Bodmin Darts League'],
-    ['/results', 'Results', 'Results | Bodmin Darts League'],
-    ['/tables', 'League Tables', 'Tables | Bodmin Darts League'],
+    ['/', 'Welcome to the Bodmin Darts League', 'Home | Bodmin Darts League'],
+    ['/results', 'Results and fixtures', 'Results | Bodmin Darts League'],
+    ['/tables', 'League tables', 'Tables | Bodmin Darts League'],
+    ['/archive', 'Past seasons', 'Archive | Bodmin Darts League'],
     ['/about', 'About the League', 'About | Bodmin Darts League'],
     ['/404', 'Page not found', 'Not Found | Bodmin Darts League'],
     ['/no-such-page', 'Page not found', 'Not Found | Bodmin Darts League'],
@@ -23,11 +25,25 @@ describe('App routes', () => {
     await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument())
   })
 
-  it('links from the home page to tables, results and rules', () => {
-    renderAt('/')
+  it('has a menu link to every page and marks the current one', async () => {
+    renderAt('/tables')
+    const menu = within(screen.getByRole('navigation', { name: 'Main' }))
 
-    expect(screen.getByRole('button', { name: 'View League Tables' })).toHaveAttribute('href', '/tables')
-    expect(screen.getAllByRole('button', { name: 'View Results' })[0]).toHaveAttribute('href', '/results')
-    expect(screen.getByRole('button', { name: 'View Rules' })).toHaveAttribute('href', '/about')
+    expect(menu.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/')
+    expect(menu.getByRole('link', { name: 'Results' })).toHaveAttribute('href', '/results')
+    expect(menu.getByRole('link', { name: 'Archive' })).toHaveAttribute('href', '/archive')
+    expect(menu.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about')
+    expect(menu.getByRole('link', { current: 'page' })).toHaveTextContent('Tables')
+    await screen.findByText('No league tables are currently available.')
+  })
+
+  it('goes to a new page at the top', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    renderAt('/about')
+    await userEvent.click(screen.getByRole('link', { name: 'Archive' }))
+
+    expect(await screen.findByText('No past seasons are currently available.')).toBeInTheDocument()
+    expect(scrollTo).toHaveBeenCalledOnce()
+    scrollTo.mockRestore()
   })
 })

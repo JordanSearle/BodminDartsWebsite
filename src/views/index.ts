@@ -1,4 +1,5 @@
 export { default as About } from './About'
+export { default as Archive } from './Archive'
 export { default as Fixtures } from './Fixtures'
 export { default as Home } from './Home'
 export { default as NotFound } from './NotFound'

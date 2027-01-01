@@ -36,9 +36,9 @@ describe('Results page', () => {
 
     const names = await screen.findAllByText(/^Week \d$/)
     expect(names.map((el) => el.textContent)).toEqual(['Week 2', 'Week 1'])
-    expect(screen.getByText('10/09/2026')).toBeInTheDocument()
+    expect(screen.getByText('Added 10/09/2026')).toBeInTheDocument()
 
-    const links = screen.getAllByRole('link', { name: 'View Results' })
+    const links = screen.getAllByRole('link', { name: /Open PDF/ })
     expect(links.map((el) => el.getAttribute('href'))).toEqual([
       'https://drive.google.com/file/d/b/view',
       'https://drive.google.com/file/d/a/view',

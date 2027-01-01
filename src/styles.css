@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Young Serif', Georgia, serif;
+  --font-sans: 'Source Sans 3 Variable', 'Source Sans 3', system-ui, sans-serif;
+
+  --color-sky: #f9d98b;
+  --color-dusk: #ef9f6b;
+  --color-sun: #fff0c4;
+  --color-gorse: #f6c667;
+  --color-ink: #2c2233;
+  --color-night: #3a2145;
+  --color-heather: #4b2c59;
+  --color-mist: #dcd5e2;
+  --color-granite: #f4f3f5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-granite font-sans text-[17px] leading-relaxed text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display leading-[1.1] text-balance;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-current;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Full-width band whose content lines up with the rest of the page */
+@utility band {
+  padding-inline: max(1rem, calc((100% - 72.5rem) / 2));
+}

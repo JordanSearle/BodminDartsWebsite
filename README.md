@@ -2,7 +2,7 @@
 
 The website for the Bodmin Darts League: https://bodmindarts.co.uk
 
-React, TypeScript, Vite and React Bootstrap, hosted on Firebase. Results and league tables are PDFs in shared Google Drive folders; the site lists whatever is in them, so updating the site means adding a file to the right folder.
+React, TypeScript, Vite and Tailwind CSS, hosted on Firebase. Results and league tables are PDFs in shared Google Drive folders; the site lists whatever is in them, so updating the site means adding a file to the right folder.
 
 ## Getting started
 
@@ -48,8 +48,12 @@ Then, in a page:
 const { data, loading, error } = useDocuments(documentFolders.cupResults)
 ```
 
-Archived tables are grouped by the text before ` - ` in the file name, for example `Winter 2025 - Division One.pdf`.
+Name league tables `<season> - <division>.pdf`, for example `2026-27 Winter - Division 1.pdf`. The home page shows the two parts separately, and the Archive page groups past tables by season.
 
 ### Use something other than Google Drive
 
 Pages only use the `DocumentSource` interface in `src/services/documents/types.ts`. Write another source with the same two functions, `list` and `getViewUrl`, and export it from `src/services/documents/index.ts`. The folder IDs in the config will need to suit the new source.
+
+## Design
+
+Colours and fonts are theme settings at the top of `src/styles.css`, so they can be used in any Tailwind class, such as `bg-heather` or `font-display`. Every page uses `BaseLayout` for its header, menu and footer.

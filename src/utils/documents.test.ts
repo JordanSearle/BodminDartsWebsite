@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { file } from '../test/drive'
-import { formatDate, getDisplayName, groupBySeason } from './documents'
+import { formatDate, getDisplayName, groupBySeason, parseTableName } from './documents'
 
 describe('getDisplayName', () => {
   it.each([
@@ -19,16 +19,29 @@ describe('formatDate', () => {
   })
 })
 
-describe('groupBySeason', () => {
-  it('groups by the text before " - " and keeps file order', () => {
-    const a = file('a', 'Winter 25-26 - Div 1.pdf')
-    const b = file('b', 'Summer 25 - Div 1.pdf')
-    const c = file('c', 'Winter 25-26 - Div 2.pdf')
-    expect(groupBySeason([a, b, c])).toEqual({ 'Winter 25-26': [a, c], 'Summer 25': [b] })
+describe('parseTableName', () => {
+  it.each([
+    ['2026 Summer - Division 1.pdf', { season: '2026 Summer', name: 'Division 1' }],
+    ['2026 Summer - Cup - Final.pdf', { season: '2026 Summer', name: 'Cup - Final' }],
+    ['Cup.pdf', { name: 'Cup' }],
+  ])('splits %s', (name, expected) => {
+    expect(parseTableName(file('a', name))).toEqual(expected)
   })
+})
 
-  it('gives a file with no separator its own group', () => {
-    const a = file('a', 'Cup.pdf')
-    expect(groupBySeason([a])).toEqual({ 'Cup.pdf': [a] })
+describe('groupBySeason', () => {
+  it('puts the newest season first and files without a season last, keeping file order', () => {
+    const cup = file('e', 'Cup.pdf')
+    const winter25a = file('a', '2025/26 Winter - Div 1.pdf')
+    const winter25b = file('b', '2025/26 Winter - Div 2.pdf')
+    const summer26 = file('c', '2026 Summer - Div 1.pdf')
+    const winter26 = file('d', '2026-27 Winter - Div 1.pdf')
+
+    expect(groupBySeason([cup, winter25a, winter25b, summer26, winter26])).toEqual([
+      ['2026-27 Winter', [winter26]],
+      ['2026 Summer', [summer26]],
+      ['2025/26 Winter', [winter25a, winter25b]],
+      ['Other', [cup]],
+    ])
   })
 })
