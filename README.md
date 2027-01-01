@@ -48,7 +48,7 @@ Then, in a page:
 const { data, loading, error } = useDocuments(documentFolders.cupResults)
 ```
 
-Name league tables `<season> - <division>.pdf`, for example `2026-27 Winter - Division 1.pdf`. The home page shows the two parts separately, and the Archive page groups past tables by season.
+Name league tables `<season> - <division>.pdf`, for example `2026-27 Winter - Division 1.pdf`. The home page shows the two parts separately, and the Archive page groups past tables by season. Start the season with its year so that the newest comes first.
 
 ### Use something other than Google Drive
 

@@ -24,3 +24,17 @@ export const groupBySeason = (files: DocumentFile[]): [season: string, files: Do
     if (b === NO_SEASON) return -1
     return b.localeCompare(a)
   })
+
+/** A single digit has to match a whole number, so "division 2" doesn't also find every year with a 2 in it. */
+const containsWord = (name: string, word: string) =>
+  /^\d$/.test(word) ? name.split(/\D+/).includes(word) : name.includes(word)
+
+/** Files whose name contains every word searched for, in any order and ignoring case. */
+export const searchFiles = (files: DocumentFile[], search: string) => {
+  const words = search.toLowerCase().split(/\s+/).filter(Boolean)
+
+  return files.filter((file) => {
+    const name = getDisplayName(file).toLowerCase()
+    return words.every((word) => containsWord(name, word))
+  })
+}

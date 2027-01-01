@@ -1,10 +1,15 @@
-import { BaseLayout, DocumentList, QueryStatus } from "../components";
+import { useState } from "react";
+import { BaseLayout, QueryStatus, SeasonList } from "../components";
 import { documentFolders } from "../config/documents";
 import { useDocuments } from "../hooks/useDocuments";
-import { groupBySeason, parseTableName } from "../utils/documents";
+import { searchFiles } from "../utils/documents";
 
 export default function Archive() {
   const archive = useDocuments(documentFolders.archivedTables);
+  const [search, setSearch] = useState("");
+
+  const isSearching = search.trim() !== "";
+  const matches = searchFiles(archive.data, search);
 
   return (
     <BaseLayout
@@ -15,14 +20,30 @@ export default function Archive() {
       <div className="band py-12">
         <QueryStatus query={archive} subject="past seasons" emptyMessage="No past seasons are currently available." />
 
-        <div className="grid gap-x-14 gap-y-10 md:grid-cols-2">
-          {groupBySeason(archive.data).map(([season, files]) => (
-            <section key={season} aria-label={season}>
-              <h2 className="mb-2 text-[28px]">{season}</h2>
-              <DocumentList files={files} getName={(file) => parseTableName(file).name} />
-            </section>
-          ))}
-        </div>
+        {archive.data.length > 0 && (
+          <>
+            <div className="mb-8 max-w-md">
+              <label htmlFor="archive-search" className="mb-1.5 block font-semibold">
+                Find a season or division
+              </label>
+              <input
+                id="archive-search"
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                autoComplete="off"
+                className="min-h-12 w-full rounded-lg border border-ink/60 bg-white px-4"
+              />
+              <p role="status" className="mt-1.5 min-h-7 text-sm">
+                {isSearching && (matches.length === 0
+                  ? "No tables found. Try a year or a division."
+                  : `${matches.length} ${matches.length === 1 ? "table" : "tables"} found`)}
+              </p>
+            </div>
+
+            {matches.length > 0 && <SeasonList files={matches} expandAll={isSearching} />}
+          </>
+        )}
       </div>
     </BaseLayout>
   );

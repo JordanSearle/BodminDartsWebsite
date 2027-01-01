@@ -13,7 +13,8 @@ describe('createGoogleDriveSource', () => {
     expect(Object.fromEntries(requestedUrls(fetchMock)[0].searchParams)).toEqual({
       q: "'folder' in parents and mimeType='image/png' and trashed=false",
       orderBy: 'createdTime desc',
-      fields: 'files(id,name,mimeType,createdTime)',
+      pageSize: '1000',
+      fields: 'nextPageToken,files(id,name,mimeType,createdTime)',
       key: 'my-key',
     })
   })
@@ -21,6 +22,30 @@ describe('createGoogleDriveSource', () => {
   it('returns an empty list when Drive sends no files', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({})))
     expect(await source.list(query)).toEqual([])
+  })
+
+  it('follows every page of a long list, in order', async () => {
+    const pages: Record<string, unknown> = {
+      first: { files: [file('a', 'A.png')], nextPageToken: 'two' },
+      two: { files: [file('b', 'B.png')], nextPageToken: 'three' },
+      three: { files: [file('c', 'C.png')] },
+    }
+    const fetchMock = vi.fn(async (url: string) =>
+      jsonResponse(pages[new URL(url).searchParams.get('pageToken') ?? 'first']),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+
+    expect((await source.list(query)).map(({ id }) => id)).toEqual(['a', 'b', 'c'])
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+  })
+
+  it('rejects, rather than returning part of the list, when a later page fails', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) =>
+      url.includes('pageToken')
+        ? jsonResponse({}, 500)
+        : jsonResponse({ files: [file('a', 'A.png')], nextPageToken: 'two' }),
+    ))
+    await expect(source.list(query)).rejects.toThrow('Google Drive API returned 500')
   })
 
   it('rejects on a failed response', async () => {

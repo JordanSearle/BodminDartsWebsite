@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { file } from '../test/drive'
-import { formatDate, getDisplayName, groupBySeason, parseTableName } from './documents'
+import { formatDate, getDisplayName, groupBySeason, parseTableName, searchFiles } from './documents'
 
 describe('getDisplayName', () => {
   it.each([
@@ -43,5 +43,27 @@ describe('groupBySeason', () => {
       ['2025/26 Winter', [winter25a, winter25b]],
       ['Other', [cup]],
     ])
+  })
+  it('puts a winter season above the summer before it', () => {
+    const summer = file('a', '2025 Summer - Div 1.pdf')
+    const winter = file('b', '2025/26 Winter - Div 1.pdf')
+    expect(groupBySeason([summer, winter]).map(([season]) => season)).toEqual(['2025/26 Winter', '2025 Summer'])
+  })
+})
+
+describe('searchFiles', () => {
+  const summer = file('a', '2026 Summer - Division 1.pdf')
+  const winter = file('b', '2025/26 Winter - Ladies Division.pdf')
+
+  it.each([
+    ['', [summer, winter]],
+    ['  ', [summer, winter]],
+    ['ladies WINTER', [winter]],
+    ['26', [summer, winter]],
+    ['division 1', [summer]],
+    ['division 2', []],
+    ['pdf', []],
+  ])('finds the right files for "%s"', (search, expected) => {
+    expect(searchFiles([summer, winter], search)).toEqual(expected)
   })
 })

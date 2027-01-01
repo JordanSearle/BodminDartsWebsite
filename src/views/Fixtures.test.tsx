@@ -14,7 +14,8 @@ describe('Results page', () => {
     expect(Object.fromEntries(urls[0].searchParams)).toEqual({
       q: `'${RESULTS_FOLDER}' in parents and mimeType='application/pdf' and trashed=false`,
       orderBy: 'name',
-      fields: 'files(id,name,mimeType,createdTime)',
+      pageSize: '1000',
+      fields: 'nextPageToken,files(id,name,mimeType,createdTime)',
       key: 'test-key',
     })
   })

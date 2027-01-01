@@ -5,6 +5,7 @@ export { default as NavBar } from './NavBar'
 export { default as PageTitle } from './PageTitle'
 export { default as QueryStatus } from './QueryStatus'
 export { default as ScrollManager } from './ScrollManager'
+export { default as SeasonList } from './SeasonList'
 export { default as Spinner } from './Spinner'
 export { default as TableCards } from './TableCards'
 
