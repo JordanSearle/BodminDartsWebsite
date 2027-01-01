@@ -1,11 +1,11 @@
-import type { DocumentFile } from '../services/documents'
-import { groupBySeason, parseTableName } from '../utils/documents'
+import type { Season } from '../utils/documents'
+import { parseTableName } from '../utils/documents'
 import DocumentList from './DocumentList'
 
-/** Tables grouped into seasons that open and close, newest first. Only the newest starts open. */
-const SeasonList = ({ files }: { files: DocumentFile[] }) => (
+/** Seasons that open to show their tables. Only the first starts open. */
+const SeasonList = ({ seasons }: { seasons: Season[] }) => (
   <div className="border-t border-ink/25">
-    {groupBySeason(files).map(([season, tables], index) => (
+    {seasons.map(([season, tables], index) => (
       <details key={season} open={index === 0} className="group/season border-b border-ink/25">
         <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 py-3 [&::-webkit-details-marker]:hidden">
           <h2 className="mr-auto text-2xl">{season}</h2>

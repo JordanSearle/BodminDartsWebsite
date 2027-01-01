@@ -17,8 +17,10 @@ export const parseTableName = (file: DocumentFile): { season?: string; name: str
   return rest.length > 0 ? { season, name: rest.join(SEPARATOR) } : { name: season }
 }
 
+export type Season = [name: string, files: DocumentFile[]]
+
 /** Groups tables by season, newest first. Files without a season go last, under "Other". */
-export const groupBySeason = (files: DocumentFile[]): [season: string, files: DocumentFile[]][] =>
+export const groupBySeason = (files: DocumentFile[]): Season[] =>
   Object.entries(groupBy(files, (file) => parseTableName(file).season ?? NO_SEASON)).sort(([a], [b]) => {
     if (a === NO_SEASON) return 1
     if (b === NO_SEASON) return -1
