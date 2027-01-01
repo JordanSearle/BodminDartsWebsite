@@ -37,6 +37,11 @@ describe('App routes', () => {
     await screen.findByText('No league tables are currently available.')
   })
 
+  it('credits the creator in the footer', () => {
+    renderAt('/about')
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('Website created by Jordan Searle')
+  })
+
   it('goes to a new page at the top', async () => {
     const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     renderAt('/about')

@@ -41,7 +41,10 @@ export default function BaseLayout({ title, heading, intro, actions, large = fal
 
             <main className="grow">{children}</main>
 
-            <footer className="band bg-night py-7 text-white">Bodmin Darts League</footer>
+            <footer className="band flex flex-wrap justify-between gap-x-8 gap-y-1 bg-night py-7 text-white">
+                <p>Bodmin Darts League</p>
+                <p>Website created by Jordan Searle</p>
+            </footer>
         </div>
     )
 }
